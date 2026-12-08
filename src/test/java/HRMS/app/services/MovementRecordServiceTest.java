@@ -51,7 +51,7 @@ class MovementRecordServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.MovementRecordNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -60,7 +60,7 @@ class MovementRecordServiceTest {
     void salaryChangeCannotChangePositionAndDoesNotSaveInvalidRequest() {
         var request = new CreateMovementRecordRequest(5L, MovementType.SALARY_CHANGE,
                 java.time.LocalDate.now(), 1L, 2L);
-        assertThrows(InvalidRequestException.class, () -> service.create(request));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.create(request));
         verify(repository, never()).save(any());
     }
 }

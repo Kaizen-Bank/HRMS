@@ -56,7 +56,7 @@ class LeaveRequestServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.LeaveRequestNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -66,7 +66,7 @@ class LeaveRequestServiceTest {
         LeaveRequest request = new LeaveRequest();
         request.setStatus(LeaveStatus.APPROVED);
         when(repository.findById(12L)).thenReturn(Optional.of(request));
-        assertThrows(InvalidRequestException.class, () -> service.updateStatus(12L, LeaveStatus.CANCELLED));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.updateStatus(12L, LeaveStatus.CANCELLED));
         verify(repository, never()).save(any(LeaveRequest.class));
     }
 }

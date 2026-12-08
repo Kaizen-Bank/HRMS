@@ -1,6 +1,8 @@
 package HRMS.app.security;
 
 import HRMS.app.data.models.User;
+import HRMS.app.data.Enum.EmployeeStatus;
+import HRMS.app.repository.EmployeeRepository;
 import HRMS.app.repository.UserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,9 +18,11 @@ import java.util.Set;
 public class DatabaseUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
+    private final EmployeeRepository employeeRepository;
 
-    public DatabaseUserDetailsService(UserRepository userRepository) {
+    public DatabaseUserDetailsService(UserRepository userRepository, EmployeeRepository employeeRepository) {
         this.userRepository = userRepository;
+        this.employeeRepository = employeeRepository;
     }
 
     @Override
@@ -38,10 +42,15 @@ public class DatabaseUserDetailsService implements UserDetailsService {
             });
         }
 
+        boolean employmentAllowsAuthentication = user.getEmployeeId() == null || employeeRepository.findById(user.getEmployeeId())
+                .map(employee -> employee.getStatus() == EmployeeStatus.ACTIVE
+                        || employee.getStatus() == EmployeeStatus.ON_LEAVE)
+                .orElse(false);
+
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
                 .password(user.getPasswordHash())
-                .disabled(!user.isEnabled())
+                .disabled(!user.isEnabled() || !employmentAllowsAuthentication)
                 .authorities(authorities)
                 .build();
     }

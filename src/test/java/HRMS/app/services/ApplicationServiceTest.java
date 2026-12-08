@@ -56,7 +56,7 @@ class ApplicationServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(applicationRepository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.ApplicationNotFoundException.class, () -> service.getById(999L));
 
         verify(applicationRepository).findById(999L);
     }
@@ -66,7 +66,7 @@ class ApplicationServiceTest {
         Application application = new Application();
         application.setStatus(ApplicationStatus.SUBMITTED);
         when(applicationRepository.findById(12L)).thenReturn(Optional.of(application));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, ApplicationStatus.INTERVIEWED));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.changeStatus(12L, ApplicationStatus.INTERVIEWED));
         verify(applicationRepository, never()).save(any(Application.class));
     }
 }

@@ -56,7 +56,7 @@ class DisciplinaryCaseServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(caseRepository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.ResourceNotFoundException.class, () -> service.getById(999L));
 
         verify(caseRepository).findById(999L);
     }
@@ -66,7 +66,7 @@ class DisciplinaryCaseServiceTest {
         DisciplinaryCase record = new DisciplinaryCase();
         record.setStatus(DisciplinaryCaseStatus.CLOSED);
         when(caseRepository.findById(12L)).thenReturn(Optional.of(record));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, DisciplinaryCaseStatus.OPEN));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.changeStatus(12L, DisciplinaryCaseStatus.OPEN));
         verify(caseRepository, never()).save(any(DisciplinaryCase.class));
     }
 }

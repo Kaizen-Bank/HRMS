@@ -18,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Qualifier;
 
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Service
 @Transactional
@@ -107,7 +109,26 @@ public class EmployeeServiceImpl implements EmployeeService {
     ) {
         employee.setDepartment(findDepartment(departmentId));
         employee.setPosition(findPosition(positionId));
-        employee.setSupervisor(supervisorId == null ? null : findEmployee(supervisorId));
+        Employee supervisor = supervisorId == null ? null : findEmployee(supervisorId);
+        ensureNoSupervisorCycle(employee, supervisor);
+        employee.setSupervisor(supervisor);
+    }
+
+    private void ensureNoSupervisorCycle(Employee employee, Employee supervisor) {
+        if (employee.getId() == null || supervisor == null) {
+            return;
+        }
+        Set<Long> visited = new HashSet<>();
+        Employee current = supervisor;
+        while (current != null) {
+            if (employee.getId().equals(current.getId())) {
+                throw new InvalidRequestException("Supervisor assignment would create a reporting cycle");
+            }
+            if (current.getId() != null && !visited.add(current.getId())) {
+                return;
+            }
+            current = current.getSupervisor();
+        }
     }
 
     private void ensureUnique(String staffNumber, String email, Long currentId) {

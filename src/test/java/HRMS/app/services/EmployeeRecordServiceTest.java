@@ -51,7 +51,7 @@ class EmployeeRecordServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.EmployeeRecordNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -60,7 +60,7 @@ class EmployeeRecordServiceTest {
     void contractRequiresAnEndDateAndDoesNotSaveWhenMissing() {
         var request = new CreateEmployeeRecordRequest(EmploymentType.CONTRACT,
                 java.time.LocalDate.now(), null, null, 1L);
-        assertThrows(InvalidRequestException.class, () -> service.create(request));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.create(request));
         verify(repository, never()).save(any());
     }
 }

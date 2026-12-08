@@ -51,7 +51,7 @@ class EmployeeBenefitServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.EmployeeBenefitNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -61,7 +61,7 @@ class EmployeeBenefitServiceTest {
         EmployeeBenefit benefit = new EmployeeBenefit();
         benefit.setStatus(EmployeeBenefitStatus.ENDED);
         when(repository.findById(12L)).thenReturn(Optional.of(benefit));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, EmployeeBenefitStatus.ACTIVE));
+        assertThrows(HRMS.app.exceptions.InvalidBenefitStatusException.class, () -> service.changeStatus(12L, EmployeeBenefitStatus.ACTIVE));
         verify(repository, never()).save(any(EmployeeBenefit.class));
     }
 }

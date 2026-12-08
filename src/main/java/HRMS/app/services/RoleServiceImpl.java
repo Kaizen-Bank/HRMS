@@ -7,6 +7,7 @@ import HRMS.app.dtos.request.CreateRoleRequest;
 import HRMS.app.dtos.request.UpdateRoleRequest;
 import HRMS.app.dtos.response.RoleResponse;
 import HRMS.app.exceptions.DuplicateResourceException;
+import HRMS.app.exceptions.InvalidRequestException;
 import HRMS.app.exceptions.ResourceNotFoundException;
 import HRMS.app.exceptions.RoleNotFoundException;
 import HRMS.app.repository.RoleRepository;
@@ -19,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Set;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -84,6 +86,10 @@ public class RoleServiceImpl implements RoleService {
     @Override
     @PreAuthorize("hasAuthority('security:manage')")
     public RoleResponse assignPermissions(Long roleId, AssignPermissionsRequest request) {
+        if (request == null || request.permissionIds() == null || request.permissionIds().isEmpty()
+                || request.permissionIds().stream().anyMatch(Objects::isNull)) {
+            throw new InvalidRequestException("At least one valid permission ID is required");
+        }
         Role role = findRole(roleId);
         Set<Permission> permissions = permissionRepository.findAllById(request.permissionIds())
                 .stream().collect(Collectors.toSet());

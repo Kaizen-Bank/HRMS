@@ -46,7 +46,7 @@ class ClearanceItemServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.ClearanceItemNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }

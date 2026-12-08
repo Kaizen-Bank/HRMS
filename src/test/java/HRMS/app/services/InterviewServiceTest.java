@@ -43,7 +43,7 @@ class InterviewServiceTest {
     void getByIdThrowsWhenInterviewDoesNotExist() {
         when(interviewRepository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.InterviewNotFoundException.class, () -> service.getById(999L));
 
         verify(interviewRepository).findById(999L);
     }

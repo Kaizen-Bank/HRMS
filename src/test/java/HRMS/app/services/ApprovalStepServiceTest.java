@@ -78,7 +78,7 @@ class ApprovalStepServiceTest {
     void getByIdThrowsWhenStepDoesNotExist() {
         when(approvalStepRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> approvalStepService.getById(99L));
+        assertThrows(HRMS.app.exceptions.ApprovalStepNotFoundException.class, () -> approvalStepService.getById(99L));
         verify(approvalStepRepository, never()).save(any(ApprovalStep.class));
     }
 

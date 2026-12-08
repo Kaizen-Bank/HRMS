@@ -46,7 +46,7 @@ class GradeServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.GradeNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }

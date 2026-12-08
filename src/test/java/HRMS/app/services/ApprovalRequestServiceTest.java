@@ -51,7 +51,7 @@ class ApprovalRequestServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.ApprovalRequestNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -61,7 +61,7 @@ class ApprovalRequestServiceTest {
         ApprovalRequest request = new ApprovalRequest();
         request.setStatus(ApprovalStatus.APPROVED);
         when(repository.findById(12L)).thenReturn(Optional.of(request));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, ApprovalStatus.REJECTED));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.changeStatus(12L, ApprovalStatus.REJECTED));
         verify(repository, never()).save(any(ApprovalRequest.class));
     }
 }

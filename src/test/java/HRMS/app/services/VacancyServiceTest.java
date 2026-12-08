@@ -51,7 +51,7 @@ class VacancyServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.ResourceNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -61,7 +61,7 @@ class VacancyServiceTest {
         Vacancy vacancy = new Vacancy();
         vacancy.setStatus(VacancyStatus.CLOSED);
         when(repository.findById(12L)).thenReturn(Optional.of(vacancy));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, VacancyStatus.OPEN));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.changeStatus(12L, VacancyStatus.OPEN));
         verify(repository, never()).save(any(Vacancy.class));
     }
 }

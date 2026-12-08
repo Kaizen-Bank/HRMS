@@ -51,7 +51,7 @@ class AppraisalServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.AppraisalNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -61,7 +61,7 @@ class AppraisalServiceTest {
         Appraisal appraisal = new Appraisal();
         appraisal.setStatus(AppraisalStatus.COMPLETED);
         when(repository.findById(12L)).thenReturn(Optional.of(appraisal));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, AppraisalStatus.IN_REVIEW));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.changeStatus(12L, AppraisalStatus.IN_REVIEW));
         verify(repository, never()).save(any(Appraisal.class));
     }
 }

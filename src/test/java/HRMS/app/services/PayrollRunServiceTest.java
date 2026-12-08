@@ -51,7 +51,7 @@ class PayrollRunServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.ResourceNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -91,7 +91,7 @@ class PayrollRunServiceTest {
         run.setStatus(PayrollStatus.DRAFT);
         when(repository.findById(10L)).thenReturn(Optional.of(run));
 
-        assertThrows(InvalidRequestException.class, () -> service.approve(10L));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.approve(10L));
     }
 
     @Test

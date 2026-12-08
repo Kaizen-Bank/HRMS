@@ -54,7 +54,7 @@ class EmployeeDocumentServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.EmploymentDocumentNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -82,7 +82,7 @@ class EmployeeDocumentServiceTest {
     void appointmentLetterRejectsAnUnsupportedFileType() {
         var request = new CreateEmployeeDocumentRequest(DocumentType.APPOINTMENT_LETTER,
                 "offer.exe", "/documents/offer.exe", 42L);
-        assertThrows(InvalidRequestException.class, () -> service.create(request));
+        assertThrows(HRMS.app.exceptions.FileTypeNotValidException.class, () -> service.create(request));
         verify(repository, never()).save(any());
     }
 }

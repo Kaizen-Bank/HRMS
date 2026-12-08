@@ -51,7 +51,7 @@ class TrainingRecordServiceTest {
     void getByIdThrowsWhenRecordDoesNotExist() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> service.getById(999L));
+        assertThrows(HRMS.app.exceptions.TrainingRecordNotFoundException.class, () -> service.getById(999L));
 
         verify(repository).findById(999L);
     }
@@ -61,7 +61,7 @@ class TrainingRecordServiceTest {
         TrainingRecord record = new TrainingRecord();
         record.setStatus(TrainingRecordStatus.COMPLETED);
         when(repository.findById(12L)).thenReturn(Optional.of(record));
-        assertThrows(InvalidRequestException.class, () -> service.changeStatus(12L, TrainingRecordStatus.IN_PROGRESS));
+        assertThrows(HRMS.app.exceptions.InvalidRequestException.class, () -> service.changeStatus(12L, TrainingRecordStatus.IN_PROGRESS));
         verify(repository, never()).save(any(TrainingRecord.class));
     }
 }
