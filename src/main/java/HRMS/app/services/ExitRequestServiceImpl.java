@@ -19,7 +19,7 @@ import java.util.List;
 
 @Service
 @Transactional
-public class ExitRequestServiceImpl implements ExitRequest {
+public class ExitRequestServiceImpl implements ExitRequestService {
 
     private final ExistRequestRepository repository;
     private final ModelMapper requestMapper;

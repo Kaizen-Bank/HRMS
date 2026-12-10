@@ -6,6 +6,8 @@ import HRMS.app.repository.PermissionRepository;
 import HRMS.app.repository.RoleRepository;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +17,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
+@Order(Ordered.HIGHEST_PRECEDENCE)
 public class RolePermissionInitializer implements ApplicationRunner {
 
     private final RoleRepository roleRepository;
