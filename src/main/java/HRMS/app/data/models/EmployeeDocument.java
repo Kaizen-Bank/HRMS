@@ -6,6 +6,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import lombok.Getter;
@@ -26,5 +28,11 @@ public class EmployeeDocument {
     private String fileName;
     private String storagePath;
     private Long employeeId;
+    @ManyToOne
+    @JoinColumn(name = "employee_id", insertable = false, updatable = false)
+    private Employee employee;
+    private String contentType;
+    private Long sizeBytes;
+    private Long uploadedBy;
     private LocalDateTime uploadedAt;
 }
